@@ -397,3 +397,43 @@ lock:   false
 rotate: normal=0, left-up=1, bottom-up=2, right-up=3
 Type-C: sink-pdos=source-pdos=0x401912c (5 V / 3 A)
 ```
+
+## 2026-11-29 HDMI boot initialization default
+
+The Really and Skysi X5 image hooks now prepare the HDMI controller with a
+board-scoped synthetic connected mode:
+
+```text
+video=HDMI-A-1:1920x1080@60e
+```
+
+This is an image-packaging workaround for the sink-less boot case where the
+first later hotplug can miss controller initialization. It is not a common
+DTS default and does not change the panel's 1920x1080 dual-link LVDS mode.
+
+The value is controlled by `HDMI_FORCE_CONNECTED_MODE`; setting it to an empty
+string disables the workaround:
+
+```bash
+HDMI_FORCE_CONNECTED_MODE=
+```
+
+The generated 7.3.6 edge image was checked directly from its ext4 partition:
+
+```text
+kernel: 7.3.6-edge-rockchip64
+armbianEnv.txt:
+  fdtfile=rockchip/rk3588-really.dtb
+  video=HDMI-A-1:1920x1080@60e
+  fbcon=rotate:3
+```
+
+## Linux 7.4 Type-C backports
+
+The common RK3588 Type-C fixes were also added to the 7.4 patch series:
+
+- `0016b-usb-typec-tcpci-rt1711h-keep-level-irq-claimed.patch`
+- `0020-rockchip-usbdp-restore-dp-hpd.patch`
+
+Both patches pass `git apply --check` against the Linux 7.4 source tree. They
+must be present before producing or validating a new 7.4 image.
