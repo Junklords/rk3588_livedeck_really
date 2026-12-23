@@ -2,6 +2,22 @@
 
 [English version](README.en.md)
 
+## Android 16 当前增量
+
+- Android 16 板级设备树：[`dts-android16/rk3588-really-android.dts`](dts-android16/rk3588-really-android.dts)
+- 当前硬件/软件使能清单：[`docs/ANDROID16-ENABLEMENT-CHECKLIST.md`](docs/ANDROID16-ENABLEMENT-CHECKLIST.md)
+- GT9110 最终基线：[`docs/GT9110-FINAL-SUMMARY-20261223.md`](docs/GT9110-FINAL-SUMMARY-20261223.md)
+- ES8388 I2S1 MCLK 修复：[`docs/AUDIO-I2S1-MCLKOUT-FIX-20261223.md`](docs/AUDIO-I2S1-MCLKOUT-FIX-20261223.md)
+- Android 16 板级参考配置：[`android16/`](android16/README.md)
+- GT9110 配置工具：[`tools/`](tools/README.md)
+
+原厂 Android 12 / vendor 5.10 冻结依据仍保存在
+[`dtb-5.10-android/rk3588-really.dtb`](dtb-5.10-android/rk3588-really.dtb)，
+本仓库不再把任何手工重建 DTS 当作原厂快照。
+
+以下原始 Linux / Android 说明和测试报告继续保留；Android 16 是新增目标，
+不替换这些历史结论。
+
 本仓库保存 Really TVI2340R RK3588 直播机的设备树逆向与移植结果。硬件事实以 Android 12 / vendor 5.10.110 系统提取的工厂 DTB 为准，并按 Android、vendor Linux 和 mainline Linux 三套启动语义分别维护。
 
 Linux 7.3 的当前板级改动和实测边界见

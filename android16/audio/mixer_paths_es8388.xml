@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Really TVI2340R ES8388 mixer map for the Android 16 AIDL audio HAL.
+  Derived from the board's Android 14 es8388_config.h and installed as a
+  product override under /vendor/etc/audio/rockchip.
+-->
+<mixer>
+    <!-- Default state -->
+    <ctl name="Headphone Switch" value="0"/>
+    <ctl name="Speaker Switch" value="0"/>
+    <ctl name="hp switch" value="0"/>
+    <ctl name="spk switch" value="0"/>
+    <ctl name="Main Mic Switch" value="0"/>
+    <ctl name="Headset Mic Switch" value="0"/>
+    <ctl name="PCM Volume" id="0" value="0"/>
+    <ctl name="PCM Volume" id="1" value="0"/>
+    <ctl name="Output 1 Playback Volume" id="0" value="0"/>
+    <ctl name="Output 1 Playback Volume" id="1" value="0"/>
+    <ctl name="Output 2 Playback Volume" id="0" value="0"/>
+    <ctl name="Output 2 Playback Volume" id="1" value="0"/>
+    <ctl name="Capture Digital Volume" id="0" value="192"/>
+    <ctl name="Capture Digital Volume" id="1" value="192"/>
+    <ctl name="Mic PGA Volume" id="0" value="5"/>
+    <ctl name="Mic PGA Volume" id="1" value="5"/>
+    <ctl name="Right PGA Mux" value="Differential"/>
+    <ctl name="Left PGA Mux" value="Differential"/>
+    <ctl name="Differential Mux" value="Line 2"/>
+
+    <!-- Out Speaker -->
+    <path name="out_speaker normal">
+        <ctl name="Headphone Switch" value="0"/>
+        <ctl name="hp switch" value="0"/>
+        <ctl name="PCM Volume" id="0" value="192"/>
+        <ctl name="PCM Volume" id="1" value="192"/>
+        <ctl name="Output 2 Playback Volume" id="0" value="32"/>
+        <ctl name="Output 2 Playback Volume" id="1" value="32"/>
+        <ctl name="Speaker Switch" value="1"/>
+        <ctl name="spk switch" value="1"/>
+    </path>
+    <path name="out_speaker ringtone">
+        <path name="out_speaker normal"/>
+    </path>
+    <path name="out_speaker in_call">
+        <path name="out_speaker normal"/>
+    </path>
+    <path name="out_speaker in_communication">
+        <path name="out_speaker normal"/>
+    </path>
+
+    <!-- No earpiece on this product -->
+    <path name="out_earpiece normal"/>
+    <path name="out_earpiece ringtone"/>
+    <path name="out_earpiece in_call"/>
+    <path name="out_earpiece in_communication"/>
+
+    <!-- Out Wired Headphone -->
+    <path name="out_wired_headphone normal">
+        <ctl name="Speaker Switch" value="0"/>
+        <ctl name="spk switch" value="0"/>
+        <ctl name="PCM Volume" id="0" value="192"/>
+        <ctl name="PCM Volume" id="1" value="192"/>
+        <ctl name="Output 1 Playback Volume" id="0" value="32"/>
+        <ctl name="Output 1 Playback Volume" id="1" value="32"/>
+        <ctl name="Headphone Switch" value="1"/>
+        <ctl name="hp switch" value="1"/>
+    </path>
+    <path name="out_wired_headphone ringtone"/>
+    <path name="out_wired_headphone in_call"/>
+    <path name="out_wired_headphone in_communication"/>
+
+    <!-- Out Wired Headset -->
+    <path name="out_wired_headset normal">
+        <path name="out_wired_headphone normal"/>
+    </path>
+    <path name="out_wired_headset ringtone"/>
+    <path name="out_wired_headset in_call"/>
+    <path name="out_wired_headset in_communication"/>
+
+    <!-- Non-codec outputs -->
+    <path name="out_bluetooth_sco normal"/>
+    <path name="out_bluetooth_sco ringtone"/>
+    <path name="out_bluetooth_sco in_call"/>
+    <path name="out_bluetooth_sco in_communication"/>
+    <path name="out_spdif normal"/>
+    <path name="out_hdmi normal"/>
+
+    <!-- In Builtin MIC -->
+    <path name="in_builtin_mic normal">
+        <ctl name="Main Mic Switch" value="1"/>
+        <ctl name="Capture Digital Volume" id="0" value="192"/>
+        <ctl name="Capture Digital Volume" id="1" value="192"/>
+        <ctl name="Mic PGA Volume" id="0" value="5"/>
+        <ctl name="Mic PGA Volume" id="1" value="5"/>
+        <ctl name="Right PGA Mux" value="Differential"/>
+        <ctl name="Left PGA Mux" value="Differential"/>
+        <ctl name="Differential Mux" value="Line 2"/>
+    </path>
+
+    <!-- In Wired Headset -->
+    <path name="in_wired_headset normal">
+        <ctl name="Headset Mic Switch" value="1"/>
+        <ctl name="Capture Digital Volume" id="0" value="192"/>
+        <ctl name="Capture Digital Volume" id="1" value="192"/>
+        <ctl name="Mic PGA Volume" id="0" value="5"/>
+        <ctl name="Mic PGA Volume" id="1" value="5"/>
+        <ctl name="Right PGA Mux" value="Differential"/>
+        <ctl name="Left PGA Mux" value="Differential"/>
+        <ctl name="Differential Mux" value="Line 1"/>
+    </path>
+
+    <path name="in_bluetooth_sco_headset normal"/>
+    <path name="in_hdmi normal"/>
+
+    <!-- Merged speaker and wired paths -->
+    <path name="out_speaker out_wired_headphone normal">
+        <ctl name="spk switch" value="1"/>
+        <ctl name="hp switch" value="1"/>
+        <ctl name="PCM Volume" id="0" value="192"/>
+        <ctl name="PCM Volume" id="1" value="192"/>
+        <ctl name="Output 2 Playback Volume" id="0" value="32"/>
+        <ctl name="Output 2 Playback Volume" id="1" value="32"/>
+        <ctl name="Output 1 Playback Volume" id="0" value="32"/>
+        <ctl name="Output 1 Playback Volume" id="1" value="32"/>
+        <ctl name="Speaker Switch" value="1"/>
+        <ctl name="Headphone Switch" value="1"/>
+    </path>
+    <path name="out_speaker out_wired_headphone ringtone">
+        <path name="out_speaker out_wired_headphone normal"/>
+    </path>
+    <path name="out_speaker out_wired_headset normal">
+        <path name="out_speaker out_wired_headphone normal"/>
+    </path>
+    <path name="out_speaker out_wired_headset ringtone">
+        <path name="out_speaker out_wired_headphone normal"/>
+    </path>
+</mixer>

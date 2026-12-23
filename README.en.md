@@ -2,6 +2,19 @@
 
 [中文版本](README.md)
 
+## Android 16 additions
+
+- Android 16 board tree: [`dts-android16/rk3588-really-android.dts`](dts-android16/rk3588-really-android.dts)
+- Hardware/software enablement checklist: [`docs/ANDROID16-ENABLEMENT-CHECKLIST.md`](docs/ANDROID16-ENABLEMENT-CHECKLIST.md)
+- GT9110 baseline: [`docs/GT9110-FINAL-SUMMARY-20261223.md`](docs/GT9110-FINAL-SUMMARY-20261223.md)
+- ES8388 I2S1 MCLK fix: [`docs/AUDIO-I2S1-MCLKOUT-FIX-20261223.md`](docs/AUDIO-I2S1-MCLKOUT-FIX-20261223.md)
+- GT9110 tools: [`tools/`](tools/README.md)
+
+The original factory Android 12 / vendor 5.10 DTB remains the frozen
+reverse-engineering reference at
+[`dtb-5.10-android/rk3588-really.dtb`](dtb-5.10-android/rk3588-really.dtb).
+All existing Linux and Android reports below are retained.
+
 This repository documents the reverse-engineered device trees for the Really TVI2340R RK3588 live streaming box. Hardware facts are taken from the factory Android 12 / vendor 5.10.110 DTB. Android, vendor Linux and mainline Linux startup semantics are kept separate.
 
 See [`dts-7.3-linux/FIXES.md`](dts-7.3-linux/FIXES.md) for the current
